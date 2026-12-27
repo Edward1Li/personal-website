@@ -29,11 +29,20 @@ class PortfolioTest(unittest.TestCase):
         self.assertEqual(len({item["id"] for item in items}), len(items))
         for item in items:
             self.assertEqual(json.loads(self.get("/api/projects/" + item["id"])), item)
+            self.assertTrue(item["stack"])
+            for section in ("features", "flow"):
+                self.assertGreaterEqual(len(item[section]), 3)
+                for entry in item[section]:
+                    self.assertTrue(entry["zh"] and entry["en"] and entry["name"])
+            page = self.get("/project.html?id=" + item["id"])
+            self.assertIn(b'<main id="case">', page)
+            self.assertNotIn(b"<dialog", page)
             for lang in ("zh", "en"):
                 self.assertEqual(len(item[lang]), 2)
                 self.assertTrue(all(item[lang]))
 
     def test_routes(self):
+        self.assertTrue(self.get("/avatar.png").startswith(b"\x89PNG"))
         self.assertIn(b"main.js", self.get("/"))
         self.assertEqual(json.loads(self.get("/api/health"))["status"], "ok")
         for route in ("/api/projects/missing", "/../agent.md", "/.git/config", "/backend/server.py"):

@@ -1,5 +1,7 @@
 const $ = selector => document.querySelector(selector)
-let en = false
+let en = sessionStorage.getItem('language') === 'en'
+const isProject = Boolean($('#case'))
+const slug = new URLSearchParams(location.search).get('id')
 let projects = []
 const t = (zh, eng) => en ? eng : zh
 
@@ -50,29 +52,13 @@ function tags(values) {
   return list
 }
 
-function detail(project) {
-  const article = $('article')
-  article.innerHTML = cover(project.id)
-  const heading = element('h2', project.name)
-  heading.id = 'project-title'
-  article.append(heading, element('p', t(project.zh, project.en)[1]), tags(project.tags))
-  if (project.url?.startsWith('https://github.com/')) {
-    const link = element('a', t('查看开源仓库 ↗', 'View on GitHub ↗'), 'repo')
-    link.href = project.url
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
-    article.append(link)
-  }
-  $('dialog').showModal()
-}
-
 function card(project) {
-  const button = element('button', '', 'card')
+  const button = element('a', '', 'card')
   button.innerHTML = cover(project.id)
   const title = element('span', project.name, 'title')
   title.append(element('span', '↗'))
   button.append(title, element('span', t(project.zh, project.en)[0], 'desc'), tags(project.tags))
-  button.onclick = () => detail(project)
+  button.href = projectURL(project)
   return button
 }
 
@@ -86,6 +72,8 @@ function render(){
   document.title='Edward Li — '+t('个人网站','Portfolio')
   $('#language').textContent=t('EN','中')
   document.querySelectorAll('.links a').forEach((a,i)=>a.textContent=t(['首页','项目','简历'],['Home','Projects','Résumé'])[i])
+  $('.brand').ariaLabel = t('Edward Li 首页', 'Edward Li Home')
+  if (isProject) return renderProject()
   $('.hello').textContent=t('你好，我是','Hi, I’m')
   $('.bio').textContent=t('我喜欢写代码解决实际问题。这里记录我的项目和开发过程。','I enjoy solving everyday problems with code. This is where I share my projects and how I built them.')
   $('.primary span').textContent=t('浏览项目','Projects')
@@ -94,8 +82,7 @@ function render(){
   $('#resume h2').textContent=t('个人简历','Résumé')
   $('.print').textContent=t('打印 / 保存 PDF','Print / Save PDF')
   $('footer a').textContent=t('回到顶部 ↑','Back to top ↑')
-  $('.close').ariaLabel = t('关闭', 'Close')
-  $('.brand').ariaLabel = t('Edward Li 首页', 'Edward Li Home')
+
   $('#cards').replaceChildren(...projects.map(card))
   const list = element('div')
   for (const project of projects) {
@@ -119,20 +106,80 @@ async function load() {
       if (!Array.isArray(data) || !data.length) continue
       projects = data
       render()
-      if (['#projects', '#resume'].includes(location.hash)) $(location.hash).scrollIntoView()
+      if (!isProject && ['#projects', '#resume'].includes(location.hash)) $(location.hash).scrollIntoView()
       return
     } catch (error) {
       console.warn('Portfolio data unavailable', path, error)
     }
   }
-  $('#cards').textContent = t('项目加载失败，请刷新页面。', 'Unable to load projects. Please refresh.')
+  $(isProject ? 'article' : '#cards').textContent = t('项目加载失败，请刷新页面。', 'Unable to load projects. Please refresh.')
 }
-$('dialog').onclick=e=>{if(e.target.matches('dialog,.close'))$('dialog').close()}
-$('#language').onclick=()=>{en=!en;render()}
+$('#language').onclick=()=>{en=!en;sessionStorage.setItem('language', en ? 'en' : 'zh');render()}
 function highlight(){
 let current=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?'resume':$('#projects').getBoundingClientRect().top<160?'projects':'home'
 document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
 }
-window.addEventListener('scroll',highlight)
+if (!isProject) window.addEventListener('scroll',highlight)
 render()
 load()
+
+function projectURL(project) {
+  return 'project.html?id=' + encodeURIComponent(project.id)
+}
+
+function renderProject() {
+  const article = $('article')
+  const label = t('精选项目', 'All projects')
+  $('.back').textContent = '← ' + label
+  $('footer a').textContent = '← ' + label
+  $('.links a:nth-child(2)').classList.add('active')
+  article.replaceChildren()
+  if (!projects.length) return
+  const index = projects.findIndex(item => item.id === slug)
+  if (index < 0) {
+    article.append(element('h1', t('未找到项目', 'Project not found')))
+    return
+  }
+
+  const project = projects[index]
+  document.title = project.name + ' — Edward Li'
+  const hero = element('div', '', 'case-hero')
+  const intro = element('div')
+  intro.append(element('small', 'PROJECT 0' + (index + 1) + ' / ' + String(projects.length).padStart(2, '0')),
+    element('h1', project.name), element('p', t(project.zh, project.en)[1]))
+  if (project.url?.startsWith('https://github.com/')) {
+    const link = element('a', t('查看开源仓库 ↗', 'View on GitHub ↗'), 'repo')
+    link.href = project.url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    intro.append(link)
+  }
+  hero.innerHTML = cover(project.id)
+  hero.prepend(intro)
+  article.append(hero)
+
+  const blocks = (items, className) => {
+    const group = element('ol', '', className)
+    items.forEach((item, i) => {
+      const block = element('li')
+      const title = item.name.split(' / ')
+      block.append(element('small', '0' + (i + 1)), element('h3', title[en ? 1 : 0] || title[0]),
+        element('p', t(item.zh, item.en)))
+      group.append(block)
+    })
+    return group
+  }
+  const section = (title, body) => {
+    const section = element('section')
+    section.append(element('h2', title), body)
+    article.append(section)
+  }
+  section(t('核心功能', 'Key features'), blocks(project.features, 'features'))
+  section(t('技术栈', 'Technology stack'), tags(project.stack))
+  section(slug === 'learn-algorithm' ? t('仓库架构', 'Repository structure') :
+    t('系统架构', 'Architecture'), blocks(project.flow, 'flow'))
+  const next = projects[(index + 1) % projects.length]
+  const link = element('a', t('下一个项目 · ', 'Next project · ') + next.name + ' →', 'next')
+  link.href = projectURL(next)
+  article.append(link)
+}

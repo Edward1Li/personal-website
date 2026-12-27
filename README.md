@@ -12,6 +12,10 @@ python3 backend/server.py
 
 Open [the local site](http://127.0.0.1:8062/). Use `--port 8080` to change the port. The server binds to localhost for development.
 
+## Project pages
+
+Each card links to a standalone URL such as [Trading System](http://127.0.0.1:8062/project.html?id=trading-system). The shared template renders features, technologies and architecture from the catalog. The selected language persists within the tab. The illustrated avatar lives in `frontend/avatar.png`.
+
 ## Layout
 
 - `frontend/` contains the site, artwork and bilingual project catalog.
