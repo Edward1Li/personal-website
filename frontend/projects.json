@@ -1,0 +1,39 @@
+[
+  {
+    "id": "trading-system",
+    "name": "Trading System",
+    "tags": ["Python", "DuckDB", "SQL"],
+    "zh": ["为量化研究收集、校验和归档历史行情。", "从日线行情出发，检查开盘价、最高价、最低价、收盘价和成交量，再将快照存入 DuckDB，方便后续查询和比较。目前聚焦数据准备，不执行交易。"],
+    "en": ["A historical market data pipeline for quantitative research.", "The pipeline checks daily open, high, low, close and volume fields, then archives snapshots in DuckDB for queries and comparisons. It prepares research data and does not execute trades."]
+  },
+  {
+    "id": "english-lexicon",
+    "name": "English Lexicon",
+    "tags": ["Python", "SQLite"],
+    "url": "https://github.com/Edward1Li/english-lexicon-oss",
+    "zh": ["把遇到的英文单词和短语变成可复习的个人词库。", "网页和命令行共用一个本地词库。收录生词后，可以通过回忆练习检查掌握程度，回看复习记录，还能选用离线词典查词。"],
+    "en": ["A personal vocabulary library for collecting and reviewing English words and phrases.", "The website and command line share a local library. Practice recall, revisit review history and optionally look up words in an offline dictionary."]
+  },
+  {
+    "id": "scriptorium",
+    "name": "Scriptorium",
+    "tags": ["Markdown", "Python", "VS Code"],
+    "url": "https://github.com/Edward1Li/Scriptorium",
+    "zh": ["用 AI 辅助转录、校对和阅读学术书籍。", "按书籍章节建立 Markdown 工作区，记录每次转录的进度。可以逐页对照原书检查错漏、修复链接，并把定义和参考文献整理到一起。"],
+    "en": ["An AI-assisted workspace for transcribing and proofreading academic books.", "Organize Markdown files by chapter, resume transcription from the last stopping point, compare pages against the source, repair links and collect definitions and references."]
+  },
+  {
+    "id": "learn-algorithm",
+    "name": "learnAlgorithm",
+    "tags": ["Algorithms", "Math", "Python"],
+    "zh": ["用推导、代码和实验串起算法与数学基础。", "从数据结构和算法正确性出发，结合习题与实验，探索图算法、数值计算和优化方法。学习记录将问题、解法和复盘放在一起。"],
+    "en": ["A study journal connecting mathematical reasoning with algorithms and experiments.", "Starting with data structures and correctness, the project explores graph algorithms, numerical methods and optimization through exercises, implementations and written reflections."]
+  },
+  {
+    "id": "baizeai-ontology",
+    "name": "BaizeAI · Ontology",
+    "tags": ["Knowledge Graph", "AI"],
+    "zh": ["用对象和关系描述业务知识，供 AI 智能体查询。", "我参与的是白泽 AI 的本体模块。它把业务概念建模为对象，用关系连接对象，让应用和智能体可以沿这些关系查询相关信息。"],
+    "en": ["Modeling business knowledge as objects and relationships for AI agents.", "My work on BaizeAI focuses on the ontology module. It represents business concepts as objects and links them through relationships that applications and agents can query."]
+  }
+]

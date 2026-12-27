@@ -66,3 +66,12 @@ h2{font-size:26px}.heading>span{font-size:11px}#projects,#resume{padding:30px 0 
 @media(max-width:390px){.brand svg{display:none}.links{gap:10px}#language{margin-left:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header,footer,#projects,.art,.actions,.print,.hello,dialog{display:none}#home{display:block;min-height:0;padding:20px 0}h1{font-size:40px}#resume{padding:20px 0}.row{break-inside:avoid}body{background:white}}
+#cards{display:flex;flex-wrap:wrap;justify-content:center;row-gap:42px}
+.card{width:calc((100% - 50px)/3)}
+.repo{display:inline-block;margin-top:24px;color:var(--blue);font-weight:600}
+.repo:hover{text-decoration:underline}
+.entry+.entry{margin-top:20px}
+.entry{break-inside:avoid}
+@media(max-width:960px){.card{width:calc((100% - 25px)/2)}}
+@media(max-width:700px){.card{width:100%}}
+@media print{.row{break-inside:auto}.entry+.entry{margin-top:10px}#cv p{font-size:13px}.row{padding:12px 0}}

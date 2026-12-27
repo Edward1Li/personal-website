@@ -1,24 +1,43 @@
 # Edward Li · Personal Website
 
-A bilingual portfolio with project details and a printable résumé. Built with HTML, CSS, JavaScript and original SVG illustrations. No build step or external dependencies.
+Bilingual portfolio with project details, public repository links and a printable résumé. The frontend uses HTML, CSS, JavaScript and SVG. The local backend uses the Python standard library.
 
-## Preview
+## Run locally
 
-Open `index.html` in a browser, or run the following command from this directory.
+Use Python 3.10 or newer from the repository root.
 
 ```sh
-python3 -m http.server 8061 --bind 127.0.0.1
+python3 backend/server.py
 ```
 
-Visit [the local preview](http://127.0.0.1:8061/). Use the language button to switch between Chinese and English. The résumé section includes a print button for saving a PDF.
+Open [the local site](http://127.0.0.1:8062/). Use `--port 8080` to change the port. The server binds to localhost for development.
 
-## Customize
+## Layout
 
-- Edit the name and navigation in `index.html`.
-- Update the bilingual project descriptions, résumé and project illustrations in `main.js`.
-- Adjust layout and print styles in `style.css` and the homepage illustration in `computer.svg`.
+- `frontend/` contains the site, artwork and bilingual project catalog.
+- `backend/server.py` serves the frontend and a read-only JSON API.
+- `backend/test_server.py` checks the routes and catalog.
+- [agent.md](agent.md) covers maintenance conventions.
+- [skill.md](skill.md) describes the project update workflow.
 
-Please replace personal details with your own before publishing a fork.
+## API
+
+| GET route | Response |
+| --- | --- |
+| /api/health | Server status |
+| /api/projects | Ordered project list |
+| /api/projects/trading-system | One project by ID |
+
+Unknown IDs return HTTP 404. The site also supports static hosting of just the `frontend/` directory over HTTP. It falls back to `projects.json` when the API is unavailable. Direct file URLs cannot reliably fetch the catalog.
+
+## Checks
+
+```sh
+python3 -m unittest discover -s backend
+node --check frontend/main.js
+```
+
+Node is optional for syntax checking. No package installation is needed.
 
 ## License
 
