@@ -1,6 +1,9 @@
 const $ = selector => document.querySelector(selector)
 let en = sessionStorage.getItem('language') === 'en'
 const isProject = Boolean($('#case'))
+const isResume = Boolean($('#resume'))
+const isHome = Boolean($('#home'))
+if (isHome && location.hash === '#resume') location.replace('resume.html')
 const slug = new URLSearchParams(location.search).get('id')
 let projects = []
 const t = (zh, eng) => en ? eng : zh
@@ -74,27 +77,41 @@ function render(){
   document.querySelectorAll('.links a').forEach((a,i)=>a.textContent=t(['首页','项目','简历'],['Home','Projects','Résumé'])[i])
   $('.brand').ariaLabel = t('Edward Li 首页', 'Edward Li Home')
   if (isProject) return renderProject()
+  if (isResume) return renderResume()
   $('.hello').textContent=t('你好，我是','Hi, I’m')
   $('.bio').textContent=t('我喜欢写代码解决实际问题。这里记录我的项目和开发过程。','I enjoy solving everyday problems with code. This is where I share my projects and how I built them.')
   $('.primary span').textContent=t('浏览项目','Projects')
   $('.actions a:last-child span').textContent=t('查看简历','Résumé')
   $('#projects h2').textContent=t('精选项目','Selected Projects')
-  $('#resume h2').textContent=t('个人简历','Résumé')
-  $('.print').textContent=t('打印 / 保存 PDF','Print / Save PDF')
   $('footer a').textContent=t('回到顶部 ↑','Back to top ↑')
 
   $('#cards').replaceChildren(...projects.map(card))
+  highlight()
+}
+
+function renderResume() {
+  const title = t('个人简历', 'Résumé')
+  document.title = 'Edward Li — ' + title
+  $('.kicker').textContent = title
+  $('footer a').textContent = t('← 回到首页', '← Back home')
+  $('.print').textContent = t('打印 / 保存 PDF', 'Print / Save PDF')
+  $('.print').disabled = !projects.length
+  $('.print').onclick = () => window.print()
+  if (!projects.length) return
   const list = element('div')
   for (const project of projects) {
     const entry = element('div', '', 'entry')
-    entry.append(element('h3', project.name), element('p', t(project.zh, project.en)[0]))
+    const heading = element('h3')
+    const link = element('a', project.name)
+    link.href = projectURL(project)
+    heading.append(link)
+    entry.append(heading, element('p', t(project.zh, project.en)[0]))
     list.append(entry)
   }
   $('#cv').replaceChildren(
     row(t('项目经历', 'Projects'), list),
     row(t('技术技能', 'Skills'), tags(['Python', 'SQL', 'DuckDB', 'SQLite', 'JavaScript']))
   )
-  highlight()
 }
 
 async function load() {
@@ -106,20 +123,21 @@ async function load() {
       if (!Array.isArray(data) || !data.length) continue
       projects = data
       render()
-      if (!isProject && ['#projects', '#resume'].includes(location.hash)) $(location.hash).scrollIntoView()
+      if (isHome && location.hash === '#projects') $('#projects').scrollIntoView()
       return
     } catch (error) {
       console.warn('Portfolio data unavailable', path, error)
     }
   }
-  $(isProject ? 'article' : '#cards').textContent = t('项目加载失败，请刷新页面。', 'Unable to load projects. Please refresh.')
+  $(isProject ? 'article' : isResume ? '#cv' : '#cards').textContent = t('项目加载失败，请刷新页面。', 'Unable to load projects. Please refresh.')
 }
 $('#language').onclick=()=>{en=!en;sessionStorage.setItem('language', en ? 'en' : 'zh');render()}
 function highlight(){
-let current=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?'resume':$('#projects').getBoundingClientRect().top<160?'projects':'home'
-document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
+  const current = $('#projects').getBoundingClientRect().top < 160 ||
+    window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3 ? 'projects' : 'home'
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
 }
-if (!isProject) window.addEventListener('scroll',highlight)
+if (isHome) window.addEventListener('scroll',highlight)
 render()
 load()
 

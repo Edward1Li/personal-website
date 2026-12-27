@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "frontend"
 ASSETS = {
+    "resume.html": "text/html; charset=utf-8",
     "project.html": "text/html; charset=utf-8",
     "avatar.png": "image/png",
     "index.html": "text/html; charset=utf-8",

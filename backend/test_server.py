@@ -41,6 +41,16 @@ class PortfolioTest(unittest.TestCase):
                 self.assertEqual(len(item[lang]), 2)
                 self.assertTrue(all(item[lang]))
 
+    def test_resume_page(self):
+        home = self.get("/")
+        self.assertNotIn(b'id="cv"', home)
+        self.assertEqual(home.count(b'href="resume.html"'), 2)
+        self.assertIn(b'href="resume.html"', self.get("/project.html"))
+        resume = self.get("/resume.html")
+        self.assertIn(b'id="cv"', resume)
+        self.assertIn(b'class="btn print"', resume)
+        self.assertNotIn(b'id="cards"', resume)
+
     def test_routes(self):
         self.assertTrue(self.get("/avatar.png").startswith(b"\x89PNG"))
         self.assertIn(b"main.js", self.get("/"))
