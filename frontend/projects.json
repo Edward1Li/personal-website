@@ -1,64 +1,63 @@
 [
   {
-    "id": "trading-system",
-    "name": "Trading System",
+    "id": "baizeai-ontology",
+    "name": "BaizeAI · Ontology",
     "tags": [
-      "Python",
-      "DuckDB",
-      "SQL"
+      "Knowledge Graph",
+      "AI"
     ],
     "zh": [
-      "为量化研究收集、校验和归档历史行情。",
-      "从日线行情出发，检查开盘价、最高价、最低价、收盘价和成交量，再将快照存入 DuckDB，方便后续查询和比较。目前聚焦数据准备，不执行交易。"
+      "用对象和关系描述业务知识，供 AI 智能体查询。",
+      "我参与的是白泽 AI 的本体模块。它把业务概念建模为对象，用关系连接对象，让应用和智能体可以沿这些关系查询相关信息。"
     ],
     "en": [
-      "A historical market data pipeline for quantitative research.",
-      "The pipeline checks daily open, high, low, close and volume fields, then archives snapshots in DuckDB for queries and comparisons. It prepares research data and does not execute trades."
+      "Modeling business knowledge as objects and relationships for AI agents.",
+      "My work on BaizeAI focuses on the ontology module. It represents business concepts as objects and links them through relationships that applications and agents can query."
     ],
     "stack": [
+      "Vue 3",
+      "TypeScript",
+      "FastAPI",
       "Python",
-      "yfinance",
-      "CSV / JSON",
-      "DuckDB",
-      "SQL"
+      "SQLAlchemy"
     ],
     "features": [
       {
-        "name": "行情采集 / Collection",
-        "zh": "按标的拉取日线数据，分别记录每个标的的结果。单个请求失败时，其他标的仍能继续采集。",
-        "en": "Fetch daily prices for each symbol independently. A failed request for one symbol leaves the rest of the batch running."
+        "name": "对象建模 / Objects",
+        "zh": "将业务实体抽象成对象类型，为每种对象定义属性。例如，可以分别描述订单、商品和客户。",
+        "en": "Represent domain entities as typed objects with properties. Orders, products and customers are examples of distinct types."
       },
       {
-        "name": "质量检查 / Validation",
-        "zh": "检查价格和成交量字段，对比前后两次快照，区分新增交易日、历史修订和缺失记录。",
-        "en": "Check price and volume fields and compare consecutive snapshots to separate new trading days from revisions and missing rows."
+        "name": "关系建模 / Relationships",
+        "zh": "用有方向的关系连接对象。例如从客户找到订单，再从订单找到商品，让跨对象查询有明确路径。",
+        "en": "Connect objects with directed relationships. A path from customer to order to product makes a cross-object query explicit."
       },
       {
-        "name": "离线入库 / Import",
-        "zh": "把采集和入库分开。数据库写入失败时，可以使用已保存的快照重试，无需重新请求行情。",
-        "en": "Collection and import run separately. Retry a failed database write from a saved snapshot without fetching market data again."
+        "name": "数据接入 / Integration",
+        "zh": "把模型与数据源关联，让应用或智能体沿着已定义的对象关系读取业务信息。",
+        "en": "Map the model to underlying data so applications and agents can follow defined relationships to retrieve information."
       }
     ],
     "flow": [
       {
-        "name": "yfinance",
-        "zh": "读取原始日线行情及可用的分红、拆股信息。",
-        "en": "Read daily bars and available dividends and splits."
+        "name": "Vue + TypeScript",
+        "zh": "提供对象、属性与关系的可视化编辑界面。",
+        "en": "Provide visual editing for types, properties and links."
       },
       {
-        "name": "Python",
-        "zh": "执行字段检查并记录数据来源和质量诊断。",
-        "en": "Validate fields and record provenance and quality findings."
+        "name": "FastAPI",
+        "zh": "通过接口接收模型定义和查询请求。",
+        "en": "Receive model definitions and query requests through APIs."
       },
       {
-        "name": "CSV + JSON",
-        "zh": "将行情、来源和检查报告保存在本地。",
-        "en": "Stage local snapshots, metadata and reports."
+        "name": "SQLAlchemy",
+        "zh": "管理本体元数据的持久化，保留模型定义。",
+        "en": "Persist ontology metadata and model definitions."
       },
       {
-        "name": "DuckDB",
-        "zh": "导入通过校验的快照，供 SQL 查询历史数据。",
-        "en": "Import validated snapshots for historical SQL queries."
+        "name": "API + AI Agents",
+        "zh": "向应用与智能体提供基于本体的查询能力。",
+        "en": "Expose ontology queries to applications and agents."
       }
     ]
   },
@@ -240,64 +239,65 @@
     ]
   },
   {
-    "id": "baizeai-ontology",
-    "name": "BaizeAI · Ontology",
+    "id": "trading-system",
+    "name": "Trading System",
     "tags": [
-      "Knowledge Graph",
-      "AI"
+      "Python",
+      "DuckDB",
+      "SQL"
     ],
     "zh": [
-      "用对象和关系描述业务知识，供 AI 智能体查询。",
-      "我参与的是白泽 AI 的本体模块。它把业务概念建模为对象，用关系连接对象，让应用和智能体可以沿这些关系查询相关信息。"
+      "为量化研究收集、校验和归档历史行情。",
+      "从日线行情出发，检查开盘价、最高价、最低价、收盘价和成交量，再将快照存入 DuckDB，方便后续查询和比较。目前聚焦数据准备，不执行交易。"
     ],
     "en": [
-      "Modeling business knowledge as objects and relationships for AI agents.",
-      "My work on BaizeAI focuses on the ontology module. It represents business concepts as objects and links them through relationships that applications and agents can query."
+      "A historical market data pipeline for quantitative research.",
+      "The pipeline checks daily open, high, low, close and volume fields, then archives snapshots in DuckDB for queries and comparisons. It prepares research data and does not execute trades."
     ],
     "stack": [
-      "Vue 3",
-      "TypeScript",
-      "FastAPI",
       "Python",
-      "SQLAlchemy"
+      "yfinance",
+      "CSV / JSON",
+      "DuckDB",
+      "SQL"
     ],
     "features": [
       {
-        "name": "对象建模 / Objects",
-        "zh": "将业务实体抽象成对象类型，为每种对象定义属性。例如，可以分别描述订单、商品和客户。",
-        "en": "Represent domain entities as typed objects with properties. Orders, products and customers are examples of distinct types."
+        "name": "行情采集 / Collection",
+        "zh": "按标的拉取日线数据，分别记录每个标的的结果。单个请求失败时，其他标的仍能继续采集。",
+        "en": "Fetch daily prices for each symbol independently. A failed request for one symbol leaves the rest of the batch running."
       },
       {
-        "name": "关系建模 / Relationships",
-        "zh": "用有方向的关系连接对象。例如从客户找到订单，再从订单找到商品，让跨对象查询有明确路径。",
-        "en": "Connect objects with directed relationships. A path from customer to order to product makes a cross-object query explicit."
+        "name": "质量检查 / Validation",
+        "zh": "检查价格和成交量字段，对比前后两次快照，区分新增交易日、历史修订和缺失记录。",
+        "en": "Check price and volume fields and compare consecutive snapshots to separate new trading days from revisions and missing rows."
       },
       {
-        "name": "数据接入 / Integration",
-        "zh": "把模型与数据源关联，让应用或智能体沿着已定义的对象关系读取业务信息。",
-        "en": "Map the model to underlying data so applications and agents can follow defined relationships to retrieve information."
+        "name": "离线入库 / Import",
+        "zh": "把采集和入库分开。数据库写入失败时，可以使用已保存的快照重试，无需重新请求行情。",
+        "en": "Collection and import run separately. Retry a failed database write from a saved snapshot without fetching market data again."
       }
     ],
     "flow": [
       {
-        "name": "Vue + TypeScript",
-        "zh": "提供对象、属性与关系的可视化编辑界面。",
-        "en": "Provide visual editing for types, properties and links."
+        "name": "yfinance",
+        "zh": "读取原始日线行情及可用的分红、拆股信息。",
+        "en": "Read daily bars and available dividends and splits."
       },
       {
-        "name": "FastAPI",
-        "zh": "通过接口接收模型定义和查询请求。",
-        "en": "Receive model definitions and query requests through APIs."
+        "name": "Python",
+        "zh": "执行字段检查并记录数据来源和质量诊断。",
+        "en": "Validate fields and record provenance and quality findings."
       },
       {
-        "name": "SQLAlchemy",
-        "zh": "管理本体元数据的持久化，保留模型定义。",
-        "en": "Persist ontology metadata and model definitions."
+        "name": "CSV + JSON",
+        "zh": "将行情、来源和检查报告保存在本地。",
+        "en": "Stage local snapshots, metadata and reports."
       },
       {
-        "name": "API + AI Agents",
-        "zh": "向应用与智能体提供基于本体的查询能力。",
-        "en": "Expose ontology queries to applications and agents."
+        "name": "DuckDB",
+        "zh": "导入通过校验的快照，供 SQL 查询历史数据。",
+        "en": "Import validated snapshots for historical SQL queries."
       }
     ]
   }

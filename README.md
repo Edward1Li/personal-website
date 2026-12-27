@@ -26,7 +26,7 @@ Each card links to a standalone URL such as [Trading System](http://127.0.0.1:80
 - `backend/server.py` serves the frontend and a read-only JSON API.
 - `backend/test_server.py` checks the routes and catalog.
 - [agent.md](agent.md) covers maintenance conventions.
-- [skill.md](skill.md) describes the project update workflow.
+- [skill.md](skill.md) indexes project maintenance and Apple design skills in `.agents/skills/`.
 
 ## API
 

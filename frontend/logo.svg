@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Edward Li</title>
+  <rect width="64" height="64" rx="16" fill="#315bfa"/>
+  <g transform="translate(5 0) skewX(-9)" fill="#fff">
+    <path d="M9 15H33L30 22H17V28H29L26 35H17V42H31V49H9Z"/>
+    <path d="M35 15H43V42H57L54 49H35Z"/>
+  </g>
+</svg>

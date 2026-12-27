@@ -9,37 +9,36 @@ let projects = []
 const t = (zh, eng) => en ? eng : zh
 
 const artwork = {
-  'trading-system': ['#d2f1e6', `
-    <rect x="85" y="40" width="190" height="134" rx="13" fill="#fffef5"/>
-    <path d="M86 65h188M100 53h2m9 0h2m9 0h2"/>
-    <path d="M106 143l38-36 36 16 36-38 37 12" fill="none" stroke="#469f8a" stroke-width="6"/>
-    <path d="M106 155h147M107 80v75"/>
-    <g fill="#81e3bf"><circle cx="144" cy="107" r="7"/><circle cx="180" cy="123" r="7"/><circle cx="216" cy="85" r="7"/></g>`],
-  'english-lexicon': ['#e6e1ff', `
-    <g transform="rotate(-12 180 110)"><rect x="100" y="44" width="151" height="117" rx="12" fill="#9482ef"/></g>
-    <g transform="rotate(8 180 110)"><rect x="108" y="53" width="157" height="116" rx="12" fill="#fffef5"/>
-    <text x="186" y="128" text-anchor="middle" fill="#191b21" stroke="none" font-family="Georgia,serif" font-weight="bold" font-size="67">Aa</text>
-    <path d="M151 145h70" stroke="#9482ef"/></g>`],
-  scriptorium: ['#ffe6c9', `
-    <path fill="#ffae63" d="M89 68h182v104H89z"/>
-    <path fill="#fffef5" d="M180 68Q148 44 96 56v104q51-11 84 10 33-21 84-10V56q-52-12-84 12v102"/>
-    <path d="M114 82l45 5m-45 15 45 5m-45 15 32 4m54-39 26-4m-26 24 16-3" fill="none"/>
-    <path fill="#ffae63" d="M207 140l6-24 61-81 19 14-61 81Z"/><path d="M213 116l19 14M264 48l19 14"/>`],
-  'learn-algorithm': ['#d9e8ff', `
-    <path d="M125 109l55-59 55 59m-139 49 29-49 28 49m54 0 28-49 29 49" fill="none"/>
-    ${[[180,50],[125,109],[235,109],[96,158],[153,158],[207,158],[264,158]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="17" fill="${i<3?'#79aaff':'#fffef5'}"/>`).join('')}`],
-  'baizeai-ontology': ['#ffdede', `
-    <path d="M98 128l74-76 95 53-78 61-91-38 169-23m-95-53 17 114" fill="none"/>
-    ${[[98,128],[172,52],[267,105],[189,166]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="21" fill="${i%2?'#ff9393':'#fffef5'}"/>`).join('')}`]
+  'trading-system': ['#0b2532', '#124c54', `
+    <g stroke="#ffffff" opacity=".12" stroke-width=".7">
+      <path d="M0 46H360M0 88H360M0 130H360M0 172H360M60 0V218M120 0V218M180 0V218M240 0V218M300 0V218"/>
+    </g>
+    ${[12,23,16,39,21,17,30,24,42,26,38,41,12,28,33,48,26,38,27,25,33,46,59,34,30,50,22,44,32,37].map((h,i)=>`<rect x="${i*12+2}" y="${218-h}" width="8" height="${h}" fill="#71f1d2" opacity=".2"/>`).join('')}
+    <path d="M-3 157L22 133 39 146 75 94 90 110 116 87 144 121 160 109 177 129 209 79 220 88 241 61 261 83 286 51 296 66 322 41 337 54 365 28" fill="none" stroke="#76f5d7" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="286" cy="51" r="13" fill="#76f5d7" opacity=".23"/><circle cx="286" cy="51" r="5" fill="white"/>`],
+  'english-lexicon': ['#c9c3ff','#8883ef',`
+    <rect x="101" y="46" width="160" height="121" rx="15" transform="rotate(-15 181 106)" fill="#766ad8"/>
+    <rect x="102" y="48" width="160" height="121" rx="15" transform="rotate(-6 182 108)" fill="#dfdbff"/>
+    <g transform="rotate(7 186 110)"><rect x="106" y="49" width="160" height="124" rx="15" fill="white"/>
+    <text x="186" y="127" text-anchor="middle" font-family="Georgia,serif" font-size="72" fill="#38316d">Aa</text>
+    <path d="M156 147h60" stroke="#b1aaff" stroke-linecap="round" stroke-width="4"/></g>`],
+  scriptorium: ['#ffead1','#ffbb8c',`
+    <path fill="#aa5737" d="M68 59H292V176H68Z"/>
+    <path fill="#fffaf0" d="M180 60Q128 36 74 53v116q55-15 106 5 51-20 106-5V53q-54-17-106 7"/>
+    <path d="M180 60v114" stroke="#e7c09f" stroke-width="3"/>
+    <text x="92" y="99" fill="#753c2a" font-family="Georgia,serif" font-size="43">¶</text>
+    <path d="M127 79h36m-36 15h36m-70 19h70m-70 15h56m51-49h66m-66 15h66m-66 15h66m-66 15h45" stroke="#dbb798" stroke-width="4" stroke-linecap="round"/>
+    <path fill="#b44429" d="M234 46h17v64l-8-7-9 7z"/>`],
+  'learn-algorithm': ['#cdeaff','#8aaaf5',`
+    ${[1,1,2,3,5,8,13,21].map((n,i)=>`<rect x="${40+i*36}" y="${158-n*5.9}" width="27" height="${n*5.9}" rx="3" fill="#214ca9" opacity="${.45+.07*i}"/><text x="${53+i*36}" y="182" font-family="monospace" font-size="15" fill="#17396f" text-anchor="middle">${n}</text>`).join('')}`],
+  'baizeai-ontology': ['#312959','#653d86',`
+    <path d="M61 107 130 50 210 80 277 42M210 80 289 138 174 171 61 107 210 80 174 171 130 50 289 138" fill="none" stroke="#dfc8ff" stroke-width="2"/>
+    ${[[61,107],[130,50],[210,80],[277,42],[289,138],[174,171]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===2?26:17}" fill="#e3ceff" opacity=".19"/><circle cx="${x}" cy="${y}" r="${i===2?16:10}" fill="${i%2?'#c29cff':'white'}"/>`).join('')}`]
 }
 
 function cover(id) {
-  const [color, drawing] = artwork[id] || artwork.scriptorium
-  return `<span class="cover" style="background:${color}"><svg aria-hidden="true" viewBox="0 0 360 218">
-    <g stroke="#191b21" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
-      <ellipse cx="183" cy="187" rx="90" ry="6" stroke="none" opacity=".1"/>
-      ${drawing}<path d="M60 64h16m-8-8v16m216 79h12m-6-6v12" stroke-width="3"/>
-    </g></svg></span>`
+  const [start, end, drawing] = artwork[id] || artwork.scriptorium
+  return `<span class="cover" style="background:linear-gradient(135deg,${start},${end})"><svg aria-hidden="true" viewBox="0 0 360 218" preserveAspectRatio="xMidYMid slice">${drawing}</svg></span>`
 }
 
 function element(tag, text, className) {
@@ -71,15 +70,18 @@ function row(label, content) {
   return wrapper
 }
 function render(){
+  $('#language').setAttribute('aria-label', t('Switch to English', '切换到中文'))
   document.documentElement.lang=en?'en':'zh-CN'
   document.title='Edward Li — '+t('个人网站','Portfolio')
   $('#language').textContent=t('EN','中')
   document.querySelectorAll('.links a').forEach((a,i)=>a.textContent=t(['首页','项目','简历'],['Home','Projects','Résumé'])[i])
   $('.brand').ariaLabel = t('Edward Li 首页', 'Edward Li Home')
   if (isProject) return renderProject()
+  if (isResume && typeof profileResume === 'function') return profileResume()
   if (isResume) return renderResume()
   $('.hello').textContent=t('你好，我是','Hi, I’m')
   $('.bio').textContent=t('我喜欢写代码解决实际问题。这里记录我的项目和开发过程。','I enjoy solving everyday problems with code. This is where I share my projects and how I built them.')
+  if (typeof profileIntro === 'function') profileIntro()
   $('.primary span').textContent=t('浏览项目','Projects')
   $('.actions a:last-child span').textContent=t('查看简历','Résumé')
   $('#projects h2').textContent=t('精选项目','Selected Projects')
@@ -135,7 +137,12 @@ $('#language').onclick=()=>{en=!en;sessionStorage.setItem('language', en ? 'en' 
 function highlight(){
   const current = $('#projects').getBoundingClientRect().top < 160 ||
     window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3 ? 'projects' : 'home'
-  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current))
+  for (const link of document.querySelectorAll('.links a')) {
+    const active = link.hash === '#' + current
+    link.classList.toggle('active', active)
+    if (active) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  }
 }
 if (isHome) window.addEventListener('scroll',highlight)
 render()
@@ -151,6 +158,7 @@ function renderProject() {
   $('.back').textContent = '← ' + label
   $('footer a').textContent = '← ' + label
   $('.links a:nth-child(2)').classList.add('active')
+  $('.links a:nth-child(2)').setAttribute('aria-current', 'location')
   article.replaceChildren()
   if (!projects.length) return
   const index = projects.findIndex(item => item.id === slug)

@@ -6,7 +6,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "frontend"
+LOCAL = ROOT.parent / "local-preview"
 ASSETS = {
+    "logo.svg": "image/svg+xml",
     "resume.html": "text/html; charset=utf-8",
     "project.html": "text/html; charset=utf-8",
     "avatar.png": "image/png",
@@ -40,7 +42,15 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         asset = "index.html" if path == "/" else path[1:]
         if asset in ASSETS:
-            return self.respond((ROOT / asset).read_bytes(), ASSETS[asset])
+            content = (ROOT / asset).read_bytes()
+            if (LOCAL / "profile.js").is_file():
+                if asset == "main.js":
+                    content = (LOCAL / "profile.js").read_bytes() + b"\n" + content
+                elif asset == "style.css":
+                    content += b"\n" + (LOCAL / "profile.css").read_bytes()
+                elif asset == "avatar.png":
+                    content = (LOCAL / "headshot.png").read_bytes()
+            return self.respond(content, ASSETS[asset])
         if path == "/api/health":
             return self.send_json({"status": "ok"})
         if path == "/api/projects":
